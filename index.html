@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppKaise</title>
+<meta name="description" content="Interactive flowcharts that show how India’s everyday apps work, with product teardowns for product managers.">
+<meta property="og:title" content="AppKaise: how India’s everyday apps really work">
+<meta property="og:description" content="Interactive flowcharts for everyone, and product teardowns for product managers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0d1330,#e9edff);--soft:light-dark(#eef2ff,#141a30);--mid:light-dark(#4b5478,#a9b3d9);--line:light-dark(#c3cdf2,#38426b);--blue:light-dark(#1240e0,#8aa4ff);--bar:light-dark(#1240e0,#1a2f8f);--red:light-dark(#c21f1f,#ff9a8f);--redbg:light-dark(#ffeceb,#3a1719);--y:#ffd02e;--card:light-dark(#fff,#0f1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}h4{font-size:16px}
+p{margin:0;max-width:68ch}.band{padding:clamp(28px,4vw,52px) max(4vw,16px)}.in{max-width:1200px;margin:auto}.small{font-size:14px;color:var(--mid)}
+a{color:var(--blue);text-underline-offset:3px}button,select,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:6px;padding:6px 14px;font-weight:600}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--y);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}[hidden]{display:none!important}
+.go{background:var(--bar);border-color:var(--bar);color:#fff}.src{display:block;font-size:14px;margin-top:8px}.lead{font-size:18px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:9;background:var(--bar);color:#fff;padding:8px max(4vw,16px)}.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.logo{font:700 22px "Space Grotesk",sans-serif;color:#fff;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.top select{min-height:44px;font-size:16px;border-radius:6px;border:1.5px solid #ffffff80;background:#0d2fa8;color:#fff;padding:0 10px;max-width:190px}
+.mode{display:flex;background:#0d2fa8;border-radius:8px;padding:3px}.mode button{border:0;background:none;color:#fff;border-radius:6px}.mode [aria-selected=true]{background:var(--y);color:#0d1330}
+@media(max-width:600px){.mode{width:100%;order:3}.mode button{flex:1 1 auto;padding-inline:6px;font-size:14px;white-space:nowrap}}@media(max-width:700px){.br::before{top:31px!important}}
+</style>
+<header class="top"><div class="in"><a class="logo" href="#home">AppKaise?</a><select id="jump" aria-label="Choose an app"></select><div class="mode" role="tablist" aria-label="Choose a view"><button role="tab" id="tpub" aria-controls="main">For everyone</button><button role="tab" id="tpm" aria-controls="main">For product managers</button></div></div></header>
+
+<style>
+.hero h1{max-width:20ch}.find{display:flex;gap:10px;margin:22px 0 26px}.find input{flex:1;max-width:420px;min-height:48px;border:1.5px solid var(--line);border-radius:6px;padding:0 14px;background:var(--card);font-size:16px}
+.tree{position:relative;padding-left:26px}.tree::before{content:"";position:absolute;left:8px;top:22px;bottom:48px;border-left:2px solid var(--blue)}
+.br{position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);gap:8px 34px;align-items:center;padding:9px 0}.br::before{content:"";position:absolute;left:-18px;width:18px;top:50%;border-top:2px solid var(--blue)}
+.cat{font:600 16px/1.2 "Space Grotesk",sans-serif;background:var(--bar);color:#fff;border-radius:6px;padding:12px 14px;position:relative}.cat::after{content:"";position:absolute;right:-34px;width:34px;top:50%;border-top:2px solid var(--blue)}
+.lf{display:flex;flex-wrap:wrap;gap:10px}.app{display:flex;gap:11px;align-items:center;text-align:left;padding:8px 14px 8px 8px;flex:0 1 330px;font-weight:400;line-height:1.3;transition:transform .15s}.app:hover{border-color:var(--blue);transform:translateY(-2px)}.app b{display:block;font-size:17px}.app svg,.hd svg{flex:none;width:52px;height:52px;border-radius:8px;background:var(--soft)}
+.soon{border:1.5px dashed var(--line);border-radius:6px;padding:10px 14px;color:var(--mid);font-size:15px}.soon small{display:block;font-size:13px}
+@media(max-width:700px){.br{grid-template-columns:minmax(0,1fr)}.cat::after{display:none}.app{flex:1 1 100%}}
+</style>
+<main id="main"><section id="home" class="band hero"><div class="in"><h1>See how India’s everyday apps really work</h1><p class="lead" id="hlead"></p>
+<div class="find"><input id="q" type="search" placeholder="Search an app or a need, such as money" aria-label="Search apps"></div><div class="tree" id="tree"></div><p id="none" hidden>No app matches that yet. Try “train”, “food” or “pay”.</p></div></section>
+
+<div id="app" hidden>
+<style>
+.hd{display:flex;gap:16px;align-items:center}.hd svg{width:72px;height:72px}.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px 48px;align-items:end;margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.facts b{display:block;font:600 clamp(20px,2.3vw,27px)/1.1 "Space Grotesk",sans-serif;color:var(--blue);margin-bottom:5px}.facts div{font-size:14px;line-height:1.4}
+.sec{position:sticky;top:60px;z-index:8;background:var(--bg);border-block:1px solid var(--line);padding:0 max(4vw,16px)}.sec .in{display:flex;gap:22px;overflow-x:auto}.sec a{flex:none;color:inherit;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}.sec a:hover{color:var(--blue)}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}@media(max-width:780px){.top .logo{margin-right:auto}.mode{width:100%;order:3}.mode button{flex:1 1 auto}.sec{top:116px}html{scroll-padding-top:170px}}
+</style>
+<section class="band" style="padding-bottom:26px"><div class="in"><div class="hd" id="hd"></div><div class="intro"><p class="lead" id="intro" style="margin:0"></p><div class="facts" id="facts"></div></div></div></section>
+<nav class="sec" aria-label="Sections"><div class="in" id="sec"></div></nav>
+
+<style>
+.flow{background:var(--soft)}.fh{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end;margin-bottom:16px}
+.tog{display:flex;flex-wrap:wrap;gap:6px}.tog [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fw{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;align-items:start}
+.ch{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}.lanes{display:grid;position:absolute;inset:0}.lanes div{border-left:1px solid var(--line);text-align:center;font:600 clamp(13px,1.5vw,15px)/1.2 "Space Grotesk",sans-serif;padding:10px 4px}.lanes div:first-child{border:0}.lanes div:nth-child(even){background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.ch svg.w{position:absolute;inset:0;width:100%;height:100%}.w path{fill:none;stroke:var(--mid);stroke-width:1.8;transition:opacity .2s}.w .bad{stroke:var(--red);stroke-dasharray:6 4}.w .on{stroke:var(--blue);stroke-width:3.6}.w .bad.on{stroke:var(--red)}.w .dim{opacity:.16}
+.nd{position:absolute;transform:translate(-50%,-50%);height:62px;min-height:0;padding:3px 7px;line-height:1.16;font-size:clamp(12px,1.35vw,14.5px);font-weight:600;display:grid;place-items:center;text-align:center;border:1.8px solid var(--ink);background:var(--card);transition:opacity .2s;overflow-wrap:break-word}
+.nd.s,.nd.e{border-radius:31px;background:var(--bar);border-color:var(--bar);color:#fff}.nd.f{border-color:var(--red);background:var(--redbg);border-style:dashed}
+.nd.d{border:0;background:var(--ink);clip-path:polygon(13% 0,87% 0,100% 50%,87% 100%,13% 100%,0 50%);padding-inline:14px}.nd.d::before{content:"";position:absolute;inset:2px;background:var(--card);clip-path:inherit;z-index:0}.nd span{position:relative}
+.nd[aria-current]{background:var(--y);color:#0d1330;border-color:#0d1330;box-shadow:0 0 0 4px color-mix(in srgb,var(--y) 45%,transparent)}.nd.d[aria-current]::before{background:var(--y)}.nd.dim{opacity:.28}.nd i{position:absolute;top:-9px;right:-7px;background:var(--red);color:var(--bg);font:700 12px/20px Inter;width:20px;border-radius:50%}.nd.d i{top:3px;right:22%}
+.lb{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;line-height:1;background:var(--card);padding:2px 5px;border-radius:3px;white-space:nowrap;pointer-events:none}
+.det{position:sticky;top:124px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;max-height:calc(100vh - 140px);overflow:auto}.det h3{font-size:22px;margin:2px 0 8px}.det .k{font-size:14px;color:var(--mid)}.do{background:var(--redbg);padding:11px 13px;border-radius:6px;margin-top:12px}.do b{display:block}.pmn{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.pmn p+p{margin-top:6px}
+.nx{display:grid;gap:7px;margin-top:14px}.nx button{text-align:left;display:flex;justify-content:space-between;gap:8px}.nx .go{order:-1}.nx .bk{font-weight:500;background:none}.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mid)}
+@media(max-width:1000px){.fw{grid-template-columns:minmax(0,1fr)}.det{top:auto;bottom:8px;z-index:5;max-height:46vh;box-shadow:0 -4px 22px #0003;padding:14px}}
+@media(max-width:600px){.nd{font-size:11.5px;padding-inline:3px;height:66px}.nd.d{padding-inline:9px}.det{max-height:40vh}.lb{font-size:11px;padding:1px 3px}}
+</style>
+<section class="band flow" id="s-flow"><div class="in"><div class="fh"><div><h2 id="ftitle"></h2><p id="fsub" style="margin-top:6px"></p></div><div class="tog" id="tog" role="group" aria-label="Highlight"><button data-v="all">Everything</button><button data-v="ok">When it works</button><button data-v="bad">When it fails</button></div></div>
+<div class="fw"><div><div class="ch" id="ch"></div><div class="key"><span>Rounded: start or end</span><span>Six-sided: a decision</span><span>Red dashed: a problem</span><span id="pk">Red number: a pain point</span></div></div><div class="det" id="det" aria-live="polite"></div></div></div></section>
+
+<div id="pub">
+<style>
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px 40px;margin-top:18px}.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px 26px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.fix b{font-size:17px}
+.g3 ul{margin:8px 0 0;padding-left:20px}.g3 li{margin-bottom:8px}dl{margin:8px 0 0}dt{font-weight:700}dd{margin:0 0 10px}.pay{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 18px;border-top:1px solid var(--line);padding:10px 0}
+@media(max-width:700px){.fix{grid-template-columns:minmax(0,1fr)}.fix button{justify-self:start}}
+</style>
+<section class="band" id="s-help"><div class="in"><h2>If something goes wrong</h2><div id="help" style="margin-top:14px"></div></div></section>
+<section class="band" id="s-know" style="background:var(--soft)"><div class="in"><h2>Good to know</h2><div class="g3"><div><h3>Stay safe and save time</h3><ul id="tips"></ul></div><div><h3>Words explained</h3><dl id="words"></dl></div><div><h3 id="wt"></h3><div id="who" style="margin-top:8px"></div></div></div></div></section>
+</div>
+
+<div id="pmv">
+<style>
+.snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 36px;margin:18px 0 34px}.snap h4{color:var(--blue);margin-bottom:4px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px 48px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:12px}.bar i{grid-column:1/-1;height:14px;background:var(--bar);border-radius:2px;min-width:3px}
+.mt{text-align:center;margin-top:20px}.star{display:inline-block;background:var(--y);color:#0d1330;border-radius:6px;padding:14px 22px;font:600 19px/1.25 "Space Grotesk",sans-serif;max-width:100%}.stem{height:22px;border-left:2px solid var(--ink);width:0;margin:auto}.dr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.dr div{position:relative;border:1.5px solid var(--ink);border-radius:6px;padding:12px 8px;margin-top:20px;background:var(--card);font-size:15px}.dr div::before{content:"";position:absolute;left:50%;top:-21.5px;height:20px;border-left:2px solid var(--ink)}.dr div::after{content:"";position:absolute;top:-21.5px;left:-8px;right:-8px;border-top:2px solid var(--ink)}.dr div:first-child::after{left:50%}.dr div:last-child::after{right:50%}.dr b{display:block;font-size:16px}
+.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;margin-top:16px}.wk button{margin-top:10px;font-size:14px}
+.chain{display:grid;grid-template-columns:minmax(0,.8fr) 26px minmax(0,1.15fr) 26px minmax(0,1.15fr) 26px minmax(0,1fr);align-items:stretch;margin-top:20px}.chain>*{border:1.5px solid var(--line);border-radius:6px;padding:12px;background:var(--card);text-align:left;font-weight:400;font-size:15px;line-height:1.4}.chain>i{border:0;background:none;padding:0;display:grid;place-items:center}.chain>i::before{content:"";width:100%;border-top:2px solid var(--blue)}.chain small{display:block;color:var(--mid);font-size:13px;margin-bottom:3px}.chain b{font-size:16px;line-height:1.25;display:block}.chain .p{border-color:var(--red);background:var(--redbg)}.chain .x{border-color:var(--blue)}
+.more{margin:6px 0 0;border-bottom:1px solid var(--line);padding-bottom:14px}.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--blue)}.more div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 36px}
+@media(max-width:820px){.two,.wk{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:minmax(0,1fr)}.chain>i{height:18px}.chain>i::before{width:0;height:100%;border:0;border-left:2px solid var(--blue)}}@media(max-width:520px){.dr{gap:6px}.dr div{font-size:13px;padding-inline:4px}.dr b{font-size:14px}}
+</style>
+<section class="band" id="s-snap"><div class="in"><h2>Product snapshot</h2><div class="snap" id="snap"></div><div class="two"><div><h3 id="mt"></h3><p id="mx" style="margin-top:8px"></p></div><div id="mb"></div></div></div></section>
+<section class="band" style="background:var(--soft)" id="s-star"><div class="in"><h2>What success looks like</h2><p style="margin-top:6px">One main measure, and the three things that move it. These are our suggestions, not the company’s targets.</p><div class="mt" id="star"></div><h2 style="margin-top:44px">What works well</h2><div class="wk" id="works"></div></div></section>
+<section class="band" id="s-pain"><div class="in"><h2>From pain point to fix</h2><p style="margin-top:6px">Follow each line: where it happens, why it hurts, what to build and how to measure it. The fixes are our proposals.</p><div id="pains"></div></div></section>
+<style>
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:26px 44px;margin-top:20px;align-items:start}.mx{position:relative;aspect-ratio:1;max-width:460px;background:var(--card);border:1.5px solid var(--ink);margin:0 0 30px 30px}.mx::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--mid)}.mx::after{content:"";position:absolute;top:50%;left:0;right:0;border-top:1px dashed var(--mid)}.mx span{position:absolute;font-size:13px;color:var(--mid);padding:6px}.mx em{position:absolute;font-style:normal;font-size:14px;font-weight:600}.mx b{position:absolute;z-index:1;transform:translate(-50%,50%);width:36px;height:36px;border-radius:50%;background:var(--bar);color:#fff;display:grid;place-items:center;transition:left .25s,bottom .25s}.mx b.t{background:var(--y);color:#0d1330}
+.rk{border:1.5px solid var(--line);border-radius:8px;background:var(--card);padding:14px;margin-bottom:12px}.rk.t{border-color:var(--ink);border-width:2px}.rk header{display:flex;gap:12px;align-items:baseline;justify-content:space-between}.rk header span{font:600 24px "Space Grotesk",sans-serif;color:var(--blue)}.sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.sc label{font-size:13px}.sc select{display:block;width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);padding:0 6px}
+@media(max-width:820px){.pr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="s-prio" style="background:var(--soft)"><div class="in"><div class="fh" style="margin:0"><div><h2>What to fix first</h2><p style="margin-top:6px">Score = reach × impact × confidence ÷ effort, each from 1 to 5. Our starting scores are estimates. Change them and the order updates.</p></div><button id="rst">Reset scores</button></div><div class="pr"><div class="mx" id="mx2"></div><div id="rank"></div></div></div></section>
+<style>
+.prac{background:var(--bar);color:#fff;--mid:#dbe3ff;--blue:#fff}.prac a{color:#fff}.prac button{background:none;border-color:#ffffff90}.prac [aria-pressed=true],.prac .main{background:var(--y);color:#0d1330;border-color:var(--y)}.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 48px;margin-top:18px}.case{font:600 clamp(19px,2.3vw,25px)/1.3 "Space Grotesk",sans-serif}
+textarea{width:100%;min-height:180px;font:16px/1.5 Inter,sans-serif;padding:14px;border:0;border-radius:6px;background:#fff;color:#0d1330;resize:vertical;margin:14px 0 10px}.chk{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:9px 0;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--y);margin:1px 0}.chk b{display:block}.fb{margin-top:10px}.fb b{color:var(--y)}.score{font:600 40px/1 "Space Grotesk",sans-serif;color:var(--y);margin-top:16px}.prac details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.prac details p{margin-bottom:8px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band prac" id="s-prac"><div class="in"><h2>Practise like a PM</h2><div class="tog" id="probs" style="margin-top:14px" role="group" aria-label="Choose a problem"></div><div class="cols"><div><p class="case" id="case"></p><p class="small" style="margin-top:6px">Practice scenario, not a real customer’s case.</p><textarea id="answer" maxlength="4000" aria-label="Your answer" placeholder="Who is affected? What is the real problem? What would you build, what would you give up, and how would you know it worked?"></textarea><div class="tog"><button class="main" id="ai">Get AI feedback</button><button id="clear">Clear answer</button></div><p class="small" id="note" style="margin-top:10px"></p><div id="out" aria-live="polite"></div></div><div><h3>Self-check</h3><p class="small">Tick only what your answer really says.</p><div id="checks"></div><p id="ctotal" style="font-weight:700"></p><details id="model"><summary>See one strong answer</summary><div id="sample"></div></details></div></div></div></section>
+</div></div></main>
+<footer class="band"><div class="in"><p><b>About AppKaise.</b> An independent learning project. It is not affiliated with any app, company or government body shown here. Product names belong to their owners.</p><p class="small" style="margin-top:8px">A source link shows where a claim comes from. Some are news or analysis pages, not company statements. “Our explanation” means we worked it out ourselves; real systems may differ.</p></div></footer>
+<aside style="background:#ffd02e;color:#0d1330;padding:16px max(4vw,16px);text-align:center;font-weight:600">AppKaise keeps growing. More apps and deeper breakdowns are coming, for everyone and for product managers.</aside>
+<script src="data1.js"></script><script src="data2.js"></script><script src="data3.js"></script><script src="app.js"></script></body></html>
