@@ -67,8 +67,11 @@ function detail(){const a=cur(),n=node(st.node[st.app]),E=edges(a),out=E.filter(
 function pick(id,scroll){st.node[st.app]=id;save();paint();const b=document.querySelector(`#ch [data-n="${id}"]`);if(!b)return;const q=b.getBoundingClientRect(),lo=180,hi=innerHeight*(innerWidth<1000?.5:.85);if(scroll||q.top<lo||q.bottom>hi)scrollTo({top:scrollY+q.top-(innerWidth<1000?innerHeight*.3:innerHeight*.4),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 /* ---------- public and PM sections ---------- */
 const money=a=>a.pm.bars?a.pm.bars.map(b=>`<div class="bar"><span>${b[0]}</span><b>${b[1]}%</b><i style="width:${b[1]}%"></i></div>`).join('')+`<p class="small">${a.pm.bn}</p>`:a.pm.rows.map(x=>`<div class="pay"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+/* These apps take payments, so they link to the matching guide in PayResolve. */
+const PAYS=['phonepe','yono','zomato','zepto','irctc'];
+const stuck=()=>PAYS.includes(st.app)?`<div class="stuck"><div><b>Payment stuck?</b><p>Find out when your money should be back, and what to do if it’s late.</p></div><a href="https://souvik-bose17.github.io/payresolve/#help/${st.app}" target="_blank" rel="noopener">Check in PayResolve<span class="sr"> (opens in a new tab)</span></a></div>`:'';
 function pub(){const a=cur();
- $('help').innerHTML=a.nodes.filter(n=>n[3]==='f').map(n=>`<div class="fix"><div><b>${n[4]}</b><p class="small">${n[5]}</p></div><p>${n[9]}</p><button data-n="${n[0]}">See it in the flowchart</button></div>`).join('');
+ $('help').innerHTML=stuck()+a.nodes.filter(n=>n[3]==='f').map(n=>`<div class="fix"><div><b>${n[4]}</b><p class="small">${n[5]}</p></div><p>${n[9]}</p><button data-n="${n[0]}">See it in the flowchart</button></div>`).join('');
  $('tips').innerHTML=a.tips.map(x=>`<li>${x}</li>`).join('');$('words').innerHTML=a.words.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
  $('wt').textContent=a.pm.mt;$('who').innerHTML=`<p style="margin-bottom:10px">${a.pm.mx}</p>${money(a)}${src(a.pm.mu)}`}
 const scoreOf=i=>st.sc[st.app]?.[i]||cur().pm.pains[i].s,val=s=>Math.round(s[0]*s[1]*s[2]/s[3]*10)/10;
