@@ -2,9 +2,19 @@
 
 AppKaise shows how India's everyday apps work, using flowcharts you can click. A second view breaks down each app for product managers.
 
-**[Open AppKaise](https://souvik-bose17.github.io/appkaise/)** · [Zomato flowchart](https://souvik-bose17.github.io/appkaise/#zomato) · [Zomato product teardown](https://souvik-bose17.github.io/appkaise/#zomato-pm)
+[![Short preview of AppKaise. Click to watch the full demo video.](demo-preview.gif)](https://souvik-bose17.github.io/appkaise/demo.mp4)
 
-![Zomato flowchart, with one column each for the customer, Zomato, the restaurant and the rider](screenshot-flowchart.png)
+**[Open AppKaise](https://souvik-bose17.github.io/appkaise/)** · **[Watch the demo video](https://souvik-bose17.github.io/appkaise/demo.mp4)** (1 min 38 s, captions, no sound) · [Product documents](product/README.md)
+
+## Start here
+
+| If you have | Open |
+|---|---|
+| 30 seconds | [The live site](https://souvik-bose17.github.io/appkaise/) |
+| 2 minutes | [The demo video](https://souvik-bose17.github.io/appkaise/demo.mp4) |
+| 5 minutes | [The PRD](product/prd.md) and [pain points](product/pain-points.md) |
+| 10 minutes | [User stories](product/user-stories.md), [metrics and roadmap](product/metrics-and-roadmap.md), and [how it was built](product/how-it-was-built.md) |
+| More time | [Zomato flowchart](https://souvik-bose17.github.io/appkaise/#zomato) and [Zomato product teardown](https://souvik-bose17.github.io/appkaise/#zomato-pm) |
 
 ## Why it exists
 
@@ -18,6 +28,8 @@ People use these apps every day without seeing what happens after they tap. When
 | Switch between "When it works" and "When it fails" | One main success measure and what moves it |
 | Help for common problems | Three pain points, each with a cause, a fix, a trade-off and a test |
 | Safety tips and simple word meanings | Priority scores you can change, and a practice question |
+
+![Zomato flowchart, with one column each for the customer, Zomato, the restaurant and the rider](screenshot-flowchart.png)
 
 ![Three Zomato pain points, each linked to a fix and a way to measure it](screenshot-teardown.png)
 
