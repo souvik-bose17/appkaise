@@ -60,6 +60,4 @@ Plain HTML, CSS and JavaScript on GitHub Pages. There is nothing to install: dow
 | `helper.js`, `site.js` | Tour and chat window |
 | `brain.js`, `info.js` | Chatbot rules and app facts |
 
-## About
-
-A portfolio project by Souvik Bose. AppKaise is independent and isn't affiliated with any app, company or government body shown. Product names belong to their owners.
+Not affiliated with any app, company or government body shown. Product names belong to their owners.
