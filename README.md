@@ -1,4 +1,4 @@
-# AppKaise
+# <img src="icon.svg" width="38" height="38" alt="" align="top"> AppKaise
 
 AppKaise shows how India's everyday apps work, using flowcharts you can click. A second view breaks down each app for product managers.
 
